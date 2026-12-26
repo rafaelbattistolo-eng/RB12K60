@@ -1,34 +1,428 @@
-RB12K60
-ACCUEIL
-NOUVEAUTÉS
-CATALOGUE
-AJOUTER UN PRODUIT
-CONTACT
-STREETWEAR • CLOTHING STORE
-RB12K60
-PAS COMME LES AUTRES.
-Découvre la sélection RB12K60. Les nouveautés arrivent ici — reste connecté.
-DÉCOUVRIR LE CATALOGUE
-NOUVEAUTÉS
-Les derniers articles ajoutés à la boutique.
-CATALOGUE
-Trouve ton prochain article.
 
-Toutes les catégoriesHautsPantalonsChaussuresAccessoiresEnsembles
-ESPACE AJOUT DE PRODUITS
-Ajoute et modifie ton catalogue depuis cet appareil.
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RB12K60 | PAS COMME LES AUTRES</title>
+<style>
+:root {
+  --bg:#08080b;
+  --panel:#131219;
+  --purple:#925cff;
+  --white:#fff;
+  --muted:#aaa;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+}
+header {
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 5%;
+  background:#09090def;
+  border-bottom:1px solid #292432;
+}
+.logo {
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+.logo span {color:var(--purple)}
+nav {display:flex;gap:25px}
+nav a,.mobile-menu a {
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+}
+nav a:hover {color:var(--purple)}
+.menu-btn {
+  display:none;
+  color:white;
+  background:none;
+  border:0;
+  font-size:27px;
+}
+.mobile-menu {
+  display:none;
+  position:absolute;
+  top:65px;
+  left:0;
+  right:0;
+  padding:25px;
+  background:#111019;
+  flex-direction:column;
+  gap:22px;
+}
+.mobile-menu.open {display:flex}
+.hero {
+  min-height:480px;
+  padding:90px 20px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:
+    radial-gradient(ellipse at center,#432366 0%,#171020 35%,#08080b 75%);
+}
+.hero h1 {
+  margin:0;
+  font-size:clamp(50px,11vw,110px);
+  font-weight:1000;
+  letter-spacing:5px;
+}
+.hero h1 span {color:var(--purple)}
+.hero p {
+  letter-spacing:6px;
+  color:#ddd;
+  font-size:13px;
+  margin:20px 0 30px;
+}
+.btn {
+  display:inline-block;
+  padding:14px 25px;
+  border:0;
+  border-radius:4px;
+  background:var(--purple);
+  color:white;
+  font-weight:bold;
+  text-decoration:none;
+  cursor:pointer;
+  transition:.2s;
+}
+.btn:hover {
+  background:#ad83ff;
+  transform:translateY(-2px);
+}
+section {padding:60px 5%}
+.section-title {
+  margin:0 0 30px;
+  font-size:30px;
+}
+.section-title span {color:var(--purple)}
+.tools {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:25px;
+}
+input,select,textarea {
+  min-width:0;
+  padding:13px;
+  color:white;
+  background:var(--panel);
+  border:1px solid #393443;
+  border-radius:5px;
+}
+.tools input {flex:1}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+}
+.product {
+  overflow:hidden;
+  background:var(--panel);
+  border:1px solid #302a3a;
+  border-radius:8px;
+}
+.product img {
+  display:block;
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  background:#1d1925;
+}
+.product-info {padding:17px}
+.product-info h3 {margin:5px 0}
+.product-info p {
+  color:var(--muted);
+  font-size:13px;
+}
+.price {
+  color:var(--purple);
+  font-weight:bold;
+  font-size:20px;
+}
+.empty {
+  padding:30px 0;
+  color:var(--muted);
+}
+.admin {
+  max-width:650px;
+  margin:auto;
+  padding:25px;
+  background:var(--panel);
+  border:1px solid #393044;
+  border-radius:8px;
+}
+.admin input,.admin select,.admin textarea {
+  display:block;
+  width:100%;
+  margin:8px 0 18px;
+}
+.admin label {font-size:14px}
+footer {
+  padding:40px 5%;
+  text-align:center;
+  border-top:1px solid #292432;
+  color:var(--muted);
+}
+@media(max-width:700px) {
+  nav {display:none}
+  .menu-btn {display:block}
+  .grid {grid-template-columns:1fr}
+  .hero {min-height:380px}
+  section {padding:42px 5%}
+}
+</style>
+</head>
+<body>
 
+<header>
+  <div class="logo">RB<span>12K60</span></div>
+  <nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#nouveautes">Nouveautés</a>
+    <a href="#catalogue">Catalogue</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#accueil" onclick="toggleMenu()">Accueil</a>
+    <a href="#nouveautes" onclick="toggleMenu()">Nouveautés</a>
+    <a href="#catalogue" onclick="toggleMenu()">Catalogue</a>
+    <a href="#contact" onclick="toggleMenu()">Contact</a>
+  </div>
+</header>
 
-HautsPantalonsChaussuresAccessoiresEnsembles
+<main>
+<section class="hero" id="accueil">
+  <h1>RB<span>12K60</span></h1>
+  <p>PAS COMME LES AUTRES.</p>
+  <a class="btn" href="#catalogue">DÉCOUVRIR</a>
+</section>
 
+<section id="nouveautes">
+  <h2 class="section-title">NOUVEAUTÉS <span>↗</span></h2>
+  <div class="grid" id="newProducts"></div>
+  <p class="empty" id="newEmpty">Les nouveautés arrivent bientôt.</p>
+</section>
 
+<section id="catalogue">
+  <h2 class="section-title">TOUS LES <span>PRODUITS</span></h2>
+  <div class="tools">
+    <input id="search" placeholder="Rechercher un produit..." oninput="renderProducts()">
+    <select id="category" onchange="renderProducts()">
+      <option value="">Toutes les catégories</option>
+      <option>Hauts</option>
+      <option>Bas</option>
+      <option>Chaussures</option>
+      <option>Accessoires</option>
+    </select>
+  </div>
+  <div class="grid" id="products"></div>
+  <p class="empty" id="catalogEmpty">Aucun produit pour le moment.</p>
+</section>
 
-Mettre dans les nouveautés
-AJOUTER LE PRODUIT
-Prototype : les produits sont enregistrés uniquement dans le stockage local de ce navigateur. Ce panneau n'est pas sécurisé et ne doit pas être utilisé comme véritable administration publique. Pour une boutique réelle, il faudra une base de données et une connexion administrateur sécurisée.
-CONTACT
-Une question sur un article ? Contacte RB12K60.
-CONTACTER SUR WHATSAPP
-Instagram et adresse e-mail à ajouter lorsque les coordonnées seront prêtes.
-© RB12K60 — PAS COMME LES AUTRES.
-Livraison en Suisse • Contact WhatsApp
+<section id="administration">
+  <h2 class="section-title">AJOUTER UN <span>PRODUIT</span></h2>
+  <div class="admin">
+    <p style="color:#aaa">
+      Zone de démonstration : les produits sont enregistrés uniquement sur cet appareil.
+    </p>
+
+    <label>Nom du produit</label>
+    <input id="pName" placeholder="Ex : Nike Tech Fleece">
+
+    <label>Marque</label>
+    <input id="pBrand" placeholder="Ex : Nike">
+
+    <label>Catégorie</label>
+    <select id="pCategory">
+      <option>Hauts</option>
+      <option>Bas</option>
+      <option>Chaussures</option>
+      <option>Accessoires</option>
+    </select>
+
+    <label>Prix en CHF</label>
+    <input id="pPrice" type="number" min="0" placeholder="49">
+
+    <label>Tailles disponibles</label>
+    <input id="pSizes" placeholder="S, M, L, XL">
+
+    <label>Lien de la photo</label>
+    <input id="pImage" placeholder="https://...">
+
+    <label>Description</label>
+    <textarea id="pDescription" rows="3"></textarea>
+
+    <label>
+      <input type="checkbox" id="pNew" style="width:auto">
+      Afficher dans les nouveautés
+    </label>
+    <br><br>
+    <button class="btn" onclick="addProduct()">AJOUTER LE PRODUIT</button>
+  </div>
+</section>
+
+<section id="contact">
+  <h2 class="section-title">CONTACT <span>RB12K60</span></h2>
+  <p>Une question ou une demande de commande ? Contacte-nous.</p>
+  <a class="btn" href="https://wa.me/41772693828" target="_blank">
+    CONTACTER SUR WHATSAPP
+  </a>
+  <p style="color:#aaa;margin-top:25px">
+    Livraison en Suisse · Retrait possible · Modalités à confirmer sur WhatsApp
+  </p>
+</section>
+</main>
+
+<footer>
+  <div class="logo">RB<span>12K60</span></div>
+  <p>PAS COMME LES AUTRES.</p>
+  <p>© 2026 RB12K60 — Tous droits réservés.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+let products = [];
+try {
+  products = JSON.parse(
+    localStorage.getItem('rb12k60_products') || '[]'
+  );
+} catch(error) {
+  products = [];
+}
+
+function saveProducts() {
+  localStorage.setItem(
+    'rb12k60_products',
+    JSON.stringify(products)
+  );
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[character]);
+}
+
+function productCard(product) {
+  return `
+    <article class="product">
+      <img src="${escapeHTML(product.image || '')}"
+           alt="${escapeHTML(product.name)}"
+           onerror="this.style.display='none'">
+      <div class="product-info">
+        <p>${escapeHTML(product.brand)} · ${escapeHTML(product.category)}</p>
+        <h3>${escapeHTML(product.name)}</h3>
+        <p>${escapeHTML(product.description || '')}</p>
+        <p>Tailles : ${escapeHTML(product.sizes || 'À confirmer')}</p>
+        <div class="price">${Number(product.price).toFixed(2)} CHF</div>
+        <br>
+        <button class="btn"
+          onclick="orderProduct('${encodeURIComponent(product.name)}')">
+          DEMANDER SUR WHATSAPP
+        </button>
+        <p>
+          <button onclick="deleteProduct(${product.id})">
+            Supprimer
+          </button>
+        </p>
+      </div>
+    </article>
+  `;
+}
+
+function renderProducts() {
+  const search = document.getElementById('search').value.toLowerCase();
+  const category = document.getElementById('category').value;
+
+  const filtered = products.filter(product =>
+    (product.name + ' ' + product.brand).toLowerCase().includes(search) &&
+    (!category || product.category === category)
+  );
+
+  const newItems = products.filter(product => product.isNew);
+
+  document.getElementById('products').innerHTML =
+    filtered.map(productCard).join('');
+
+  document.getElementById('newProducts').innerHTML =
+    newItems.map(productCard).join('');
+
+  document.getElementById('catalogEmpty').style.display =
+    filtered.length ? 'none' : 'block';
+
+  document.getElementById('newEmpty').style.display =
+    newItems.length ? 'none' : 'block';
+}
+
+function addProduct() {
+  const name = document.getElementById('pName').value.trim();
+  const price = Number(document.getElementById('pPrice').value);
+
+  if (!name || !Number.isFinite(price) || price < 0) {
+    alert('Ajoute un nom et un prix valide.');
+    return;
+  }
+
+  products.unshift({
+    id:Date.now(),
+    name:name,
+    brand:document.getElementById('pBrand').value.trim(),
+    category:document.getElementById('pCategory').value,
+    price:price,
+    sizes:document.getElementById('pSizes').value.trim(),
+    image:document.getElementById('pImage').value.trim(),
+    description:document.getElementById('pDescription').value.trim(),
+    isNew:document.getElementById('pNew').checked
+  });
+
+  saveProducts();
+  renderProducts();
+  alert('Produit ajouté sur cet appareil.');
+}
+
+function deleteProduct(id) {
+  if (!confirm('Supprimer ce produit ?')) return;
+
+  products = products.filter(product => product.id !== id);
+  saveProducts();
+  renderProducts();
+}
+
+function orderProduct(name) {
+  const decoded = decodeURIComponent(name);
+  const message = 'Bonjour, je souhaite commander : ' + decoded;
+
+  window.open(
+    'https://wa.me/41772693828?text=' + encodeURIComponent(message),
+    '_blank'
+  );
+}
+
+renderProducts();
+</script>
+
+</body>
+</html>
