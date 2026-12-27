@@ -72,8 +72,7 @@ nav a:hover {color:var(--purple)}
   justify-content:center;
   align-items:center;
   text-align:center;
-  background:
-    radial-gradient(ellipse at center,#432366 0%,#171020 35%,#08080b 75%);
+  background:radial-gradient(ellipse at center,#432366 0%,#171020 35%,#08080b 75%);
 }
 .hero h1 {
   margin:0;
@@ -195,6 +194,7 @@ footer {
     <a href="#accueil">Accueil</a>
     <a href="#nouveautes">Nouveautés</a>
     <a href="#catalogue">Catalogue</a>
+    <a href="#administration">Ajouter un produit</a>
     <a href="#contact">Contact</a>
   </nav>
   <button class="menu-btn" onclick="toggleMenu()">☰</button>
@@ -202,6 +202,7 @@ footer {
     <a href="#accueil" onclick="toggleMenu()">Accueil</a>
     <a href="#nouveautes" onclick="toggleMenu()">Nouveautés</a>
     <a href="#catalogue" onclick="toggleMenu()">Catalogue</a>
+    <a href="#administration" onclick="toggleMenu()">Ajouter un produit</a>
     <a href="#contact" onclick="toggleMenu()">Contact</a>
   </div>
 </header>
@@ -300,13 +301,37 @@ function toggleMenu() {
   document.getElementById('mobileMenu').classList.toggle('open');
 }
 
+/* PRODUIT BRESIL X NIKE */
+const brazilJacket = {
+  id:126001,
+  name:"Brésil x Nike – Veste à capuche",
+  brand:"Nike",
+  category:"Hauts",
+  price:60,
+  sizes:"S",
+  image:"",
+  description:"Veste concept Brésil x Nike blanc crème avec logo Nike vert et capuche.",
+  isNew:true
+};
+
+/* CHARGEMENT DES PRODUITS */
 let products = [];
+
 try {
   products = JSON.parse(
     localStorage.getItem('rb12k60_products') || '[]'
   );
 } catch(error) {
   products = [];
+}
+
+/* AJOUT AUTOMATIQUE SANS DOUBLON */
+if (!products.some(p => p.id === brazilJacket.id)) {
+  products.unshift(brazilJacket);
+  localStorage.setItem(
+    'rb12k60_products',
+    JSON.stringify(products)
+  );
 }
 
 function saveProducts() {
@@ -329,9 +354,15 @@ function escapeHTML(value) {
 function productCard(product) {
   return `
     <article class="product">
-      <img src="${escapeHTML(product.image || '')}"
-           alt="${escapeHTML(product.name)}"
-           onerror="this.style.display='none'">
+      ${product.image ? `
+        <img src="${escapeHTML(product.image)}"
+             alt="${escapeHTML(product.name)}"
+             onerror="this.style.display='none'">
+      ` : `
+        <div style="aspect-ratio:4/5;background:#201b2b;display:flex;align-items:center;justify-content:center;color:#aaa;text-align:center;padding:20px">
+          PHOTO À AJOUTER
+        </div>
+      `}
       <div class="product-info">
         <p>${escapeHTML(product.brand)} · ${escapeHTML(product.category)}</p>
         <h3>${escapeHTML(product.name)}</h3>
